@@ -34,6 +34,7 @@
 
 ## Git
 - Messages de commit au format Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`).
+- Aucune mention de Claude dans les commits, les PR ni les issues : pas de `Co-Authored-By`, pas de « Generated with Claude Code », pas de lien de session.
 - Ne travaille jamais directement sur `main` : isole le travail dans un worktree (sans me demander).
 - Quand la tâche vient d'un ticket Linear, nomme la branche avec le nom que Linear propose (il contient l'ID, ex. `contact/pet-12-…`).
 - Ne commite jamais sans mon accord, dans tous mes projets : branche de travail, plans superpowers et sous-agents compris. Avant chaque commit, ne m'affiche pas le diff : je le relis moi-même dans Orca. Demande-moi de le relire, propose le message, puis attends mon OK explicite avant de continuer. Un accord vaut pour un seul commit.
