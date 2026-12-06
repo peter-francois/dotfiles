@@ -15,12 +15,13 @@ link() {
   echo "lien : $dest -> $src"
 }
 
-mkdir -p "$HOME/.claude"
+mkdir -p "$HOME/.claude" "$HOME/.config/git"
 link claude/CLAUDE.md .claude/CLAUDE.md
 link claude/statusline.sh .claude/statusline.sh
 link zsh/.zshrc     .zshrc
 link zsh/.p10k.zsh  .p10k.zsh
 link git/.gitconfig .gitconfig
+link git/ignore     .config/git/ignore
 
 # # ~/.claude/skills also holds skills from other repos and tools, so link each skill instead of the whole folder
 mkdir -p "$HOME/.claude/skills"
