@@ -24,6 +24,9 @@
       "Bash(git push)",
       "Bash(git push *)",
       "Bash(git merge *)",
+      "Edit(//**/CLAUDE.md)",
+      "Edit(~/projects/dotfiles/claude/**)",
+      "Edit(//**/.claude/settings*.json)",
       "mcp__claude_ai_Linear__delete_*",
       "mcp__claude_ai_Linear__update_*",
       "mcp__claude_ai_Linear__merge_*",
@@ -33,6 +36,7 @@
     ]
   },
   "model": "opus",
+  "autoMemoryEnabled": false,
   "attribution": {
     "commit": "",
     "pr": "",
