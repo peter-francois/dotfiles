@@ -13,14 +13,16 @@ Chaque règle qui guide Claude a **une seule place**, et **rien ne s'écrit sans
 |---|---|---|---|
 | Réglages | `~/projects/dotfiles/claude/settings.json`, `<projet>/.claude/settings.json`, `~/projects/dotfiles/git/ignore` | Tout ce qui peut être garanti par l'outil : permissions (`deny`, `ask`), attribution, mémoire coupée, fichiers jamais commités | Une préférence de style ou de façon de travailler |
 | Global | `~/projects/dotfiles/claude/CLAUDE.md` | Qui est Peter, comment il travaille dans tous ses projets | Un fait propre à un seul projet |
-| Projet | `<projet>/CLAUDE.md` | Les faits du projet et ce qui diffère du global | Une règle déjà dans le global ; une préférence de Peter dans un CLAUDE.md d'équipe (`teletoutou`) |
-| Skills | `<dépôt>/skills/<nom>/SKILL.md` | La procédure d'une tâche qui revient | Une liste de projets dans la description : un projet déclare son mode dans son propre CLAUDE.md |
+| Projet | `<projet>/CLAUDE.md` | Les faits du projet et ce qui diffère du global | Une règle déjà dans le global, sauf dans un CLAUDE.md public ou d'équipe (voir plus bas) ; une préférence de Peter dans un CLAUDE.md d'équipe (`teletoutou`) |
+| Skills | `<dépôt>/skills/<nom>/SKILL.md` | La procédure d'une tâche qui revient | Une liste de projets dans la description |
 | Plugins | aucun : on ne les modifie pas | — | Les écarts à un plugin s'écrivent dans le global |
 | Mémoire | aucun : coupée (`autoMemoryEnabled: false`) | Rien | Tout |
 
 Pièges de chemin :
 - `~/.claude/CLAUDE.md` est un lien : modifier sa cible dans dotfiles.
-- `~/.claude/settings.json` est réécrit par Orca : modifier `dotfiles/claude/settings.json`, puis lancer `~/projects/dotfiles/install.sh`.
+- `~/.claude/settings.json` est réécrit par Orca : modifier `dotfiles/claude/settings.json`, puis lancer `~/projects/dotfiles/install.sh`. `merge-settings.py` additionne les listes : pour retirer une permission, la retirer aussi de `~/.claude/settings.json`.
+
+CLAUDE.md public ou d'équipe (`leatherwork-in-traveling-db`, `teletoutou`) : ses lecteurs n'ont pas le global de Peter, il doit se suffire. Y répéter une règle du global est voulu : ce n'est pas un doublon.
 
 Qui l'emporte en cas de conflit : section « Préséance » du global.
 
@@ -55,7 +57,7 @@ Rendre un tableau : type (doublon, contradiction, périmé, mal rangé), fichier
 | Erreur | À la place |
 |---|---|
 | Écrire une règle après un incident isolé | Attendre qu'il revienne, sauf erreur coûteuse et irréversible |
-| Recopier une règle du global dans un CLAUDE.md de projet | Le projet ne dit que ce qui diffère |
+| Recopier une règle du global dans le CLAUDE.md d'un dépôt perso | Le projet ne dit que ce qui diffère |
 | Écrire la règle puis demander | Proposer, attendre l'OK, puis écrire |
 | Une phrase « ne fais jamais X » alors qu'un réglage peut l'empêcher | `deny`, `ask` ou gitignore |
 | Raconter l'incident dans la règle | Le principe et sa raison, sans date |
