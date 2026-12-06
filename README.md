@@ -14,6 +14,7 @@ Personal configuration for my development environment: WSL2 (Ubuntu) + Zsh.
 
 - Zsh and Oh My Zsh
 - zoxide, fzf
+- Bun
 - Python 3
 - MesloLGS NF font set in the terminal
 
