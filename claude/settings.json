@@ -18,7 +18,9 @@
       "Bash(git push -f *)",
       "Bash(git push * --force*)",
       "Bash(git push * -f *)",
-      "Bash(git push * -f)"
+      "Bash(git push * -f)",
+      "EnterWorktree",
+      "Bash(git worktree add *)"
     ],
     "ask": [
       "Bash(git push)",
@@ -29,7 +31,8 @@
       "mcp__claude_ai_Linear__merge_*",
       "mcp__claude_ai_Linear__share_*",
       "mcp__claude_ai_Linear__unshare_*",
-      "mcp__claude_ai_Linear__submit_*"
+      "mcp__claude_ai_Linear__submit_*",
+      "mcp__claude_ai_Linear__save_comment"
     ]
   },
   "model": "opus",
@@ -46,7 +49,7 @@
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
     "impeccable@impeccable": true,
-    "context7@anthropic-plugin-directory": true
+    "context7@anthropic-plugin-directory": false
   },
   "extraKnownMarketplaces": {
     "impeccable": {
