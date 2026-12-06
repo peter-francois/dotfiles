@@ -58,7 +58,7 @@ Prises par Peter :
 - Leatherwork n'est pas en mode coaching.
 
 Choix de Claude, que Peter peut corriger :
-- Le principe « rien sans mon accord » vaut pour tout fichier d'instructions, pas seulement la mémoire, avec une garantie technique (règles `ask`, voir plus bas).
+- Le principe « rien sans mon accord » vaut pour tout fichier d'instructions, pas seulement la mémoire. La garantie vient de git et de la relecture des diffs (voir étape 2).
 - Superpowers reste installé ; la carte dit que mon global l'emporte et liste ce qui ne s'applique pas.
 - Les contradictions de préséance (uv contre pip) se règlent par une règle de préséance, pas cas par cas.
 
@@ -71,18 +71,11 @@ Choix de Claude, que Peter peut corriger :
 
 ### 2. Garanties dans les réglages
 
-Dans `dotfiles/claude/settings.json`, ajouter en `ask` :
-- `Edit(//**/CLAUDE.md)` : tout CLAUDE.md, y compris le global via le lien.
-- `Edit(~/projects/dotfiles/claude/**)` : la source versionnée du global, des réglages et du skill `regles-claude`.
-- `Edit(//**/.claude/settings*.json)` : les réglages de projet.
+Pas de confirmation (`ask`) sur l'écriture des fichiers d'instructions, ni sur les commits. Décision de Peter du 2026-12-06, dans la logique de celle du 2026-11-26 (commit `492ad1a`) : tous ces fichiers sont suivis par git et Peter relit chaque diff dans Orca, donc une confirmation ferait doublon. Le seul fichier d'instructions qui échappait à git était la mémoire, coupée à l'étape 1.
 
-Choix de Claude : ne pas couvrir tout `.claude/**` (le mode plan écrit ses fichiers dans `~/.claude/plans`, chaque plan déclencherait une confirmation) ni tous les dossiers `skills/` (les skills de career sont du contenu que je travaille souvent avec Claude).
+Les garanties qui restent par l'outil : la mémoire coupée, les `deny` existants, `attribution`, et `dotfiles/git/ignore` qui empêche de commiter un plan (`**/docs/superpowers/plans/`).
 
-Les commits ne reçoivent pas de règle `ask` : je les ai retirées le 2026-11-26 (commit `492ad1a`) parce qu'elles doublaient la validation écrite dans le CLAUDE.md. `career/.claude/settings.local.json` (non versionné, ignoré par mon `.gitignore` global) reste inchangé.
-
-Une règle `Edit(path)` couvre Write et Edit, et les redirections Bash comme `>` et `tee` (doc Claude Code). Elle ne couvre pas un script qui écrit lui-même un fichier (`sed -i`, Python) : c'est une limite connue, la règle écrite dans le global la complète.
-
-À vérifier pendant la mise en œuvre : qu'une règle `ask` de mes réglages utilisateur l'emporte bien sur un `allow` de projet, et qu'elle déclenche une confirmation en mode auto. Tester chaque motif sur un vrai fichier.
+`merge-settings.py` additionne les listes de permissions : retirer une règle demande de la retirer aussi de `~/.claude/settings.json`.
 
 ### 3. Le CLAUDE.md global (`dotfiles/claude/CLAUDE.md`)
 
@@ -135,7 +128,7 @@ Contenu :
 ## Ordre et commits
 
 Un commit par dépôt et par étape, chacun avec mon accord :
-1. dotfiles : mémoire coupée et règles `ask` (étapes 1 et 2), puis suppression des mémoires (hors dépôt, pas de commit).
+1. dotfiles : mémoire coupée (étapes 1 et 2), puis suppression des mémoires (hors dépôt, pas de commit).
 2. dotfiles : global, `CLAUDE.md` du dépôt, skill `regles-claude` (étapes 3, 4 et 6).
 3. career : `CLAUDE.md`.
 4. progression : `CLAUDE.md` et description du skill `coach`.
@@ -144,11 +137,9 @@ Un commit par dépôt et par étape, chacun avec mon accord :
 ## Vérification
 
 - Une nouvelle session dans un projet ne charge aucune mémoire, et le dossier `memory/` ne réapparaît pas après une session de travail.
-- Une modification d'un CLAUDE.md ou d'un skill déclenche une confirmation, en mode normal et en mode auto.
 - `install.sh` relancé deux fois de suite ne change rien la seconde fois.
 - Un audit avec `regles-claude` sur la configuration finale ne trouve ni doublon ni contradiction.
 
 ## Laissé au constructeur
 
 - La formulation exacte des lignes ajoutées, dans le style des fichiers existants.
-- Les motifs `ask` exacts, ajustés après les tests de l'étape 2.
